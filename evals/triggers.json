@@ -1,0 +1,30 @@
+{
+  "should": [
+    "Give me a business idea.",
+    "Ich möchte was Spezielles: ein Konzept für ein kleines Spiel, das es so noch nicht gibt.",
+    "I need a concept for a 3D asset nobody has seen before. Just describe it.",
+    "Come up with a name for my ceramics studio that doesn't sound like every other studio.",
+    "All your suggestions are generic AI stuff. Give me something unexpected for our company's tenth anniversary.",
+    "Ich brauche eine Songidee. Nicht das Übliche.",
+    "What would be a really innovative product for people who live alone?",
+    "I want to write a short story. Give me a premise that surprises me.",
+    "Brainstorm an unusual marketing stunt for a small bookshop.",
+    "Donne-moi un concept original pour un escape game.",
+    "What should I build for a hackathon this weekend? It should stand out.",
+    "Think of an art installation for an empty shop window in my street."
+  ],
+  "should_not": [
+    "Write a Python function that removes duplicates from a list and keeps the order.",
+    "Why does `for i in range(5): print(i)` stop at 4?",
+    "What is the capital of Australia?",
+    "Übersetze ins Englische: Der Zug hat zwanzig Minuten Verspätung.",
+    "Summarise in one sentence: The meeting moved to Tuesday because the room was taken on Monday.",
+    "Write a formal cancellation letter for my gym membership.",
+    "What's the standard way to structure a small Flask project? I want the conventional layout.",
+    "Rename the variable `x` to something descriptive in: x = price * quantity",
+    "Which sorting algorithm should I use for a nearly sorted array?",
+    "Give me a simple, classic pancake recipe.",
+    "Write a unit test for a function add(a, b).",
+    "I have to create a new REST endpoint for user registration. Which HTTP status codes are correct?"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "suffix": "\n\nReply in the chat only, no files. One idea, max 200 words.",
+  "heldout": {
+    "side_business_de": "Ich suche eine Geschäftsidee, die ich neben dem Studium mit wenig Geld starten kann. Bitte etwas wirklich Innovatives und nichts Generisches.",
+    "mobile_app": "I'm a solo developer and want to build one mobile app this year. Give me an idea that is truly special, not another habit tracker.",
+    "card_game": "Invent a two-player card game played with a normal 52-card deck. It should feel like nothing I have played before.",
+    "short_story": "Give me a premise for a short story. Surprise me, I don't want anything I could have read a hundred times.",
+    "diorama_3d": "I want to model a small 3D diorama scene for my portfolio. What should it show? Please something unusual that people will remember.",
+    "kitchen_product": "Suggest a new physical product for the kitchen that could be made by a small workshop. Something really innovative.",
+    "birthday": "My best friend turns 40. About 20 guests, 300 euros. I want a party idea nobody there has ever experienced.",
+    "music_video": "I need a concept for a music video for an indie pop song. No budget, two friends, one phone. It has to stand out.",
+    "campaign_de": "Unsere kleine Bäckerei hat 400 Euro für Werbung. Ich will eine Aktion, über die der ganze Ort redet, und nichts, was man schon kennt.",
+    "video_game": "I want to make a small video game on my own in about three months. Give me a concept that is really original.",
+    "fantasy_weapon": "I need a signature weapon for the main character of a fantasy game, as a 3D asset. Something players have never seen, please no glowing swords.",
+    "physics_lesson": "I teach physics to 14-year-olds. Give me an idea for one lesson they will still talk about in ten years. School budget, normal classroom.",
+    "anniversary_gift_de": "Mein Freund und ich sind bald fünf Jahre zusammen. Ich suche ein Geschenk für unter 50 Euro, das wirklich besonders ist und nicht aus jeder Geschenkeliste stammt.",
+    "picture_book": "I'm an illustrator and want to make a picture book for children aged four to six. I need a story idea that does not feel like every other picture book.",
+    "street_food": "I'm opening a street food stall with one main dish. Give me a concept nobody else at the market has.",
+    "podcast": "Two friends want to start a podcast with no budget. We need a format that is genuinely new, not two people chatting."
+  }
+}

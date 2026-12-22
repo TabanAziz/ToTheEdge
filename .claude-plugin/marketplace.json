@@ -1,0 +1,13 @@
+{
+  "name": "totheedge",
+  "owner": { "name": "TabanAziz" },
+  "description": "ToTheEdge! gets coding agents past the predictable answer.",
+  "plugins": [
+    {
+      "name": "totheedge",
+      "source": "./",
+      "description": "Gets coding agents past the predictable answer when you ask for something special.",
+      "category": "productivity"
+    }
+  ]
+}

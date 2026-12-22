@@ -1,0 +1,11 @@
+{
+  "name": "totheedge",
+  "displayName": "ToTheEdge!",
+  "version": "1.0.0",
+  "description": "Gets coding agents past the predictable answer when you ask for something special: ideas, games, 3D assets, music, stories, products.",
+  "author": { "name": "TabanAziz", "url": "https://github.com/TabanAziz" },
+  "homepage": "https://github.com/TabanAziz/ToTheEdge",
+  "repository": "https://github.com/TabanAziz/ToTheEdge",
+  "license": "MIT",
+  "keywords": ["creativity", "ideation", "brainstorming", "originality", "mode-collapse"]
+}

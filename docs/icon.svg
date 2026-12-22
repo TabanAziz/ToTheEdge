@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="ToTheEdge! An exclamation mark with eyes stands at the edge of a cliff and leans over to look down">
+<clipPath id="tile"><rect width="1024" height="1024" rx="230"/></clipPath>
+<g clip-path="url(#tile)">
+  <rect width="1024" height="1024" fill="#ffd21f"/>
+  <path d="M-60 856H452V1100H-60Z" fill="#141414" stroke="#141414" stroke-width="56" stroke-linejoin="round"/>
+  <g transform="translate(410 828) rotate(18 0 -98)">
+    <circle cx="0" cy="-98" r="98" fill="#141414"/>
+    <path d="M-132 -676H132L62 -286H-62Z" fill="#141414" stroke="#141414" stroke-width="108" stroke-linejoin="round"/>
+    <ellipse cx="-42" cy="-560" rx="57" ry="74" fill="#ffd21f"/>
+    <ellipse cx="90" cy="-560" rx="57" ry="74" fill="#ffd21f"/>
+    <circle cx="-22" cy="-530" r="29" fill="#141414"/>
+    <circle cx="110" cy="-530" r="29" fill="#141414"/>
+  </g>
+</g>
+</svg>
