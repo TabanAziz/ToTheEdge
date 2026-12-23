@@ -24,6 +24,6 @@ python evals/bench.py prefer  --out evals/results-mine
 python evals/bench.py report  --out evals/results-mine
 ```
 
-The runs use your own Claude Code or Mistral Vibe login and cost what those runs cost. If you tuned the text while looking at the tasks in `evals/tasks.json`, say so and add new tasks, because the old ones no longer test anything.
+The runs use your own login and cost what those runs cost. If you tuned the text while looking at the tasks in `evals/tasks.json`, say so and add new tasks, because the old ones no longer test anything.
 
 The tests, the draw script and the benchmark need Python 3.10 or newer and no packages.

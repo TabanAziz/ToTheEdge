@@ -1,4 +1,4 @@
-"""Put the measured tables between the results markers in README.md. Numbers come from evals/results/summary.json."""
+"""Put the measured tables between the results markers in evals/README.md. Numbers come from evals/results/summary.json."""
 
 import json
 from pathlib import Path
@@ -27,7 +27,7 @@ def main():
     for arm in ("plain", "vs", "nodraw"):
         cells = [votes["all", arm, q] for q in ("pursue", "surprising", "works")]
         out.append(f"| {ARMS[arm]} | " + " | ".join(f"{c['mean']:.0%} ({c['low']:.0%} to {c['high']:.0%})" for c in cells) + " |")
-    readme = ROOT / "README.md"
+    readme = ROOT / "evals" / "README.md"
     text = readme.read_text(encoding="utf-8")
     start, end = "<!-- tables:start -->", "<!-- tables:end -->"
     head, tail = text.split(start)[0], text.split(end)[1]

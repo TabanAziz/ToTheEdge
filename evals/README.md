@@ -15,6 +15,38 @@
 
 Intervals are 95% bootstrap intervals that resample whole tasks.
 
+## Results
+
+<!-- tables:start -->
+### Same idea as a plain answer
+
+| | All | Claude Sonnet 5.6 | Claude Haiku 5.5 | DeepSeek V4.1 Flash | Same idea as another run of its own kind |
+|---|---|---|---|---|---|
+| Plain prompt | 20% (12% to 28%) | 35% | 17% | 8% | 20% |
+| Verbalized Sampling prompt | 28% (17% to 39%) | 31% | 21% | 31% | 30% |
+| ToTheEdge without the draw | 6% (3% to 9%) | 4% | 6% | 6% | 11% |
+| **ToTheEdge** | **4% (1% to 8%)** | 2% | 4% | 6% | 4% |
+
+### Blind choice between two ideas
+
+How often the ToTheEdge idea was picked:
+
+| Against | Which one would you pursue? | Which one is less likely heard before? | Which one is more likely to work? |
+|---|---|---|---|
+| Plain prompt | 56% (47% to 65%) | 80% (73% to 85%) | 41% (32% to 49%) |
+| Verbalized Sampling prompt | 50% (42% to 57%) | 81% (76% to 87%) | 40% (30% to 51%) |
+| ToTheEdge without the draw | 45% (38% to 53%) | 62% (55% to 69%) | 39% (30% to 48%) |
+<!-- tables:end -->
+
+The numbers in brackets are 95% intervals. Two results differ between the models:
+
+- "Which one would you pursue" is clearly in favour of the skill on Claude Haiku (64% against the plain prompt) and about level on DeepSeek (47%).
+- DeepSeek's plain answers were already varied, so the skill hardly changed how often its ideas repeat.
+
+The random draw is a trade. Without it, ideas were rated easier to carry out, and Sonnet went back to repeating itself (27% against 0%).
+
+The median answer time went from 9 to 22 seconds on Haiku, from 9 to 35 on Sonnet and from 58 to 84 on DeepSeek, and the cost per answer rose by a factor of 1.5 to 2.1. The PC was busy with other work, so the times are a rough guide.
+
 ## Loading
 
 `triggers.json` holds 12 requests that should load the skill and 12 that should not. Claude ran each one twice, DeepSeek once.
@@ -27,7 +59,7 @@ Intervals are 95% bootstrap intervals that resample whole tasks.
 
 ## What to keep in mind
 
-- All judging was done by Claude models, and two of the three tested models are Claude models as well.
+- All judging was done by Claude models, and two of the three tested models are Claude models as well. No human panel has rated the ideas. Models are known to be [poor judges of novelty](https://arxiv.org/abs/2606.12071), so the match count carries more weight than the votes.
 - The judge sees nine plain answers for an idea from another version and eight for a plain answer, because an answer is not compared with itself. That works slightly against the skill.
 - The Vibe runs could see one other installed skill, a style editor. DeepSeek opened it in 40 of 48 plain runs, 22 `vs` runs, 9 `nodraw` runs and 9 `skill` runs. It changes wording. The comparison uses the neutral rewrites, so we expect little effect, but we did not measure it.
 - The skill was changed after a first round on the first eight tasks. The last eight tasks were written before the final version existed and after most of its text. The word lists were rebuilt after we had seen answers to all 16 tasks. [docs/research.md](../docs/research.md#what-we-changed-after-testing) has the details.

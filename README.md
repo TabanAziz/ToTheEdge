@@ -6,7 +6,7 @@
 
 <p align="center">
   A skill for coding agents that gets you past the predictable answer.<br>
-  Works in Claude Code, Codex, Mistral Vibe and every agent that reads <a href="https://agentskills.io">Agent Skills</a>.
+  Works in Claude Code, Codex and every other agent that supports <a href="https://agentskills.io">Agent Skills</a>.
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@ Ask a language model for an unusual 3D scene and you get a lighthouse. We asked 
 | 2 | The Lighthouse Keeper of a Dried-Up Sea | A piano stuck on a stairwell landing for so long that the neighbours have started living with it |
 | 3 | The Lighthouse Keeper of a Dried-Up Sea | A police officer and the thief they were chasing share a bench while a roadside repairer fixes both their tyres |
 
-That is every run, with nothing left out. [All answers to all 16 tasks](docs/examples.md) are in this repository, including the weak ones.
+[More examples](docs/examples.md): every answer to all 16 test tasks.
 
 ## Why models repeat themselves
 
@@ -51,13 +51,13 @@ codex plugin marketplace add TabanAziz/ToTheEdge
 codex plugin add totheedge@totheedge
 ```
 
-**Cursor, Gemini CLI, Copilot and others**, through the [skills CLI](https://github.com/vercel-labs/skills)
+**Any other agent that supports skills**, such as Cursor, Gemini CLI or Copilot
 
 ```
 npx skills add TabanAziz/ToTheEdge
 ```
 
-**Mistral Vibe, or by hand:** copy the folder `skills/totheedge` into your agent's skill folder. For Vibe that is `~/.vibe/skills/`, for Claude Code `~/.claude/skills/`.
+You can also copy the folder `skills/totheedge` into your agent's skill folder by hand.
 
 The draw script needs Python 3.10 or newer and no packages. Without Python the agent picks random lines from the lists in the shell.
 
@@ -83,64 +83,23 @@ If you want the thing built, the agent goes on and builds it from the idea.
 6. **Harden.** Search the web for it, raise the strongest objection, repair or drop it.
 7. **Answer** with the idea, the details that make it real, the biggest risk and the cheapest test.
 
-The steps come from published work on mode collapse and idea generation, among it [Verbalized Sampling](https://arxiv.org/abs/2510.01171) and [Artificial Hivemind](https://arxiv.org/abs/2510.22954). [docs/research.md](docs/research.md) lists the evidence for each step, the studies that point the other way, and what we got wrong on the first tries.
+The steps come from published work on mode collapse and idea generation, among it [Verbalized Sampling](https://arxiv.org/abs/2510.01171) and [Artificial Hivemind](https://arxiv.org/abs/2510.22954). The evidence for each step is in [docs/research.md](docs/research.md).
 
 ## Does it work?
 
-We ran 16 open tasks on three models, three times each, in four versions: the plain prompt, a [Verbalized Sampling](https://arxiv.org/abs/2510.01171) prompt cut down to one final answer, this skill without its random draw, and the full skill. That makes 576 answers, each from a new session. Every prompt already asked for something special, so the plain prompt is a fair opponent.
-
-A judge model then compared the ideas in the same neutral wording, without knowing where they came from.
+We gave 16 creative tasks to Claude Sonnet, Claude Haiku and DeepSeek, with the skill, without it and in two comparison versions. That makes 576 answers. A judge model compared the ideas without knowing where they came from.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/collision-dark.svg">
-  <img src="docs/collision-light.svg" alt="Bar chart: share of ideas that match a plain-prompt answer, for the four versions. The table below has the same numbers.">
+  <img src="docs/collision-light.svg" alt="Bar chart: share of ideas that match a plain-prompt answer. Plain prompt 20%, Verbalized Sampling 28%, skill without the draw 6%, ToTheEdge 4%.">
 </picture>
 
-<!-- tables:start -->
-### Same idea as a plain answer
+- With the skill, 4% of the ideas matched a plain answer. Without it, 20% did.
+- In 80% of the comparisons with a plain answer, the judge found the skill's idea less likely to have been heard before.
+- Bolder ideas are harder to pull off: the judge rated them more likely to work in 41% of the comparisons.
+- The skill loaded in all 60 creative requests and in none of the 58 others, such as code, facts or translations.
 
-| | All | Claude Sonnet 5.6 | Claude Haiku 5.5 | DeepSeek V4.1 Flash | Same idea as another run of its own kind |
-|---|---|---|---|---|---|
-| Plain prompt | 20% (12% to 28%) | 35% | 17% | 8% | 20% |
-| Verbalized Sampling prompt | 28% (17% to 39%) | 31% | 21% | 31% | 30% |
-| ToTheEdge without the draw | 6% (3% to 9%) | 4% | 6% | 6% | 11% |
-| **ToTheEdge** | **4% (1% to 8%)** | 2% | 4% | 6% | 4% |
-
-### Blind choice between two ideas
-
-How often the ToTheEdge idea was picked:
-
-| Against | Which one would you pursue? | Which one is less likely heard before? | Which one is more likely to work? |
-|---|---|---|---|
-| Plain prompt | 56% (47% to 65%) | 80% (73% to 85%) | 41% (32% to 49%) |
-| Verbalized Sampling prompt | 50% (42% to 57%) | 81% (76% to 87%) | 40% (30% to 51%) |
-| ToTheEdge without the draw | 45% (38% to 53%) | 62% (55% to 69%) | 39% (30% to 48%) |
-<!-- tables:end -->
-
-What we read from this:
-
-- The skill leaves the middle. A plain answer matched another plain answer in one of five cases, an answer with the skill in one of twenty-five. Claude Sonnet never repeated an idea with it.
-- The ideas are less familiar. The judge preferred them on that question in four of five comparisons.
-- They are harder to pull off. On "more likely to work" the skill loses to the plain prompt. On "which one would you pursue" it is slightly ahead, and across all models that lead could be chance. On Claude Haiku the lead is clear (64%), on DeepSeek there is none (47%).
-- DeepSeek needs it least. Its plain answers in Mistral Vibe were already varied, so the skill hardly changed how often ideas repeat. They did become less familiar (84%).
-- The random draw is a trade. Without it, ideas were rated easier to carry out, and Sonnet went back to repeating itself (27% against 0%).
-
-It loads when it should: in 60 of 60 creative requests across the three models, and in none of 58 requests for code, facts, translations or standard documents.
-
-An answer takes longer. The median went from 9 to 22 seconds on Haiku, from 9 to 35 on Sonnet and from 58 to 84 on DeepSeek, and the cost per answer rose by a factor of 1.5 to 2.1. The times come from a PC that was busy with other work, and not all versions ran at the same time, so take them as a rough guide.
-
-The [method, raw answers and verdicts](evals/README.md) are in the repository, and you can run the benchmark on your own model.
-
-## Limits
-
-- The judges are language models. No human panel has rated these ideas. Models are known to be [poor judges of novelty](https://arxiv.org/abs/2606.12071), so the match count carries more weight here than the votes.
-- Sixteen tasks are a small sample. The intervals show how much the numbers could move.
-- An unusual idea is a starting point. Whether customers pay for it is a question no skill can answer.
-- The agent may believe an idea is new when it exists somewhere. Look it up before you spend money.
-
-## Related work
-
-Other skills apply Verbalized Sampling directly by asking for several answers with probabilities. That is cheaper, and it is one of the arms in our benchmark. ToTheEdge adds the map of both middles, randomness from outside the model and a strict selection.
+[Full results and method](evals/README.md)
 
 ## Contributing
 
