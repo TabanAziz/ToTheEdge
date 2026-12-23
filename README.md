@@ -127,7 +127,7 @@ What we read from this:
 
 It loads when it should: in 60 of 60 creative requests across the three models, and in none of 58 requests for code, facts, translations or standard documents.
 
-An answer takes longer. The median went from 9 to 22 seconds on Haiku, from 9 to 35 on Sonnet and from 58 to 84 on DeepSeek, and the cost per answer rose by a factor of 1.5 to 2.1.
+An answer takes longer. The median went from 9 to 22 seconds on Haiku, from 9 to 35 on Sonnet and from 58 to 84 on DeepSeek, and the cost per answer rose by a factor of 1.5 to 2.1. The times come from a PC that was busy with other work, and not all versions ran at the same time, so take them as a rough guide.
 
 The [method, raw answers and verdicts](evals/README.md) are in the repository, and you can run the benchmark on your own model.
 
