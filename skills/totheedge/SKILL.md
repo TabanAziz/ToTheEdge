@@ -2,6 +2,7 @@
 name: totheedge
 description: Use before answering any request for an idea, concept, name, story, song, game, design, 3D asset, product, business, campaign or event, even when one short answer in chat is enough. Applies most of all when it should be special, original, unusual, unexpected or innovative, when the user wants to be surprised, or complains that suggestions are generic, boring, seen before or typical AI. Also use for open requests such as "give me a business idea" or "come up with a game concept", in any language. Do not use for writing or fixing code, facts, summaries, translations, standard documents, or when the user wants the proven or conventional option.
 license: MIT
+allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/draw.py" *) Bash(python "${CLAUDE_SKILL_DIR}/scripts/draw.py" *) Bash(py "${CLAUDE_SKILL_DIR}/scripts/draw.py" *) PowerShell(python3 "${CLAUDE_SKILL_DIR}/scripts/draw.py" *) PowerShell(python "${CLAUDE_SKILL_DIR}/scripts/draw.py" *) PowerShell(py "${CLAUDE_SKILL_DIR}/scripts/draw.py" *)
 ---
 
 # ToTheEdge
@@ -15,7 +16,7 @@ There are two middles:
 
 Good ideas lie past both. You cannot get there by trying harder, because the pull is in your own first choices. The way out is a random draw that you do not control, followed by strict selection. Answers written without the draw fall back into the second middle, so an answer without it is not finished, however good it looks.
 
-Work through the steps in your notes, then show only the result. Your first tool call is the draw in step 3.
+Work through the steps in your notes, then show only the result. Do steps 1 and 2 right away and make the draw in step 3 your next tool call, before you write anything to the user.
 
 ## 1. Pin the brief
 
@@ -34,13 +35,15 @@ Every family on the map is closed from now on. A new costume on an old family is
 
 ## 3. Draw directions from outside
 
-Run the script in this skill's folder and pass it both lists, a few plain words per family:
+Run the script in this skill's folder and pass it both lists, a few plain words per family. Write its full path in quotes, with forward slashes:
 
 ```
-python scripts/draw.py --plain "family" "family" "family" --original "family" "family" "family"
+python3 "/full/path/to/totheedge/scripts/draw.py" --plain "family" "family" "family" --original "family" "family" "family"
 ```
 
-It prints six directions, each with a mechanism, a person, a texture and a twist. Try `python3` or `py` if `python` is missing. With no Python, let the shell choose random line numbers and read those lines from the files in `data/`. A person is one role plus one situation, a texture is one surface plus one condition.
+On Windows start with `py` in place of `python3`, because `python3` and `python` are often empty placeholders there. Send it as this one command, without `cd` in front and without a chain of alternatives behind it, since many agents stop such commands to ask for permission.
+
+It prints six directions, each with a mechanism, a person, a texture and a twist. If it does not start, try `python`. With no Python at all, let the shell choose random line numbers and read those lines from the files in `data/`. A person is one role plus one situation, a texture is one surface plus one condition.
 
 ## 4. Write twelve candidates
 

@@ -72,6 +72,17 @@ class PackageTest(unittest.TestCase):
         for path in re.findall(r"\b((?:scripts|data)/[\w.]+)", text):
             self.assertTrue((SKILL / path).exists(), path)
 
+    def test_draw_command_runs_as_written(self):
+        """The command in the skill and the permission for it have to name the same script and the same starters."""
+        text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        command = re.search(r'^python3 "/full/path/to/totheedge/(scripts/draw\.py)" (.+)$', text, re.M)
+        self.assertIsNotNone(command)
+        result = draw(*re.findall(r'--\w+|(?<=")[^" ]+(?=")', command[2]))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for shell in ("Bash", "PowerShell"):
+            for start in ("python3", "python", "py"):
+                self.assertIn(f'{shell}({start} "${{CLAUDE_SKILL_DIR}}/{command[1]}" *)', text)
+
     def test_manifests_agree(self):
         plugin = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
         market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
