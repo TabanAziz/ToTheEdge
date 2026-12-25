@@ -1,5 +1,7 @@
 # Benchmark
 
+The first part covers version 1.0.0. [Version 1.1.0](#version-110-against-version-100) has its own comparison further down.
+
 ## What we ran
 
 - 16 tasks from `tasks.json`, two languages, each asking for something special and for one idea in at most 200 words.
@@ -57,6 +59,40 @@ The median answer time went from 9 to 22 seconds on Haiku, from 9 to 35 on Sonne
 | Claude Sonnet 5.6 | 24 of 24 | 0 of 24 |
 | DeepSeek V4.1 Flash | 12 of 12 | 0 of 10, two more runs were stopped by the usage limit |
 
+## Version 1.1.0 against version 1.0.0
+
+Version 1.1.0 changes how the agent starts the draw script. The steps for finding and choosing an idea are the same. We compared both versions on Claude Haiku 5.5 and Claude Sonnet 5.6 in Claude Code on Windows. The agent could load skills, read files and start Python. Commands that needed any further permission were refused.
+
+- `heldout_2`: 12 new tasks, three runs each, with a plain prompt as a third version. The answers from 1.0.0 and the plain prompt were first collected for a draft of 1.1.0 and used again here.
+- `heldout`: the 16 tasks from above, two runs each, with new answers from both versions.
+
+| Both task sets, 136 runs per version | 1.0.0 | 1.1.0 |
+|---|---|---|
+| Started the draw with exactly one command | 0 | 133 |
+| Needed two to four commands | 129 | 1 |
+| Never tried to draw | 7 | 2 |
+
+| Median time and mean cost per answer | 1.0.0 | 1.1.0 |
+|---|---|---|
+| Claude Sonnet, new tasks | 27 s, $0.082 | 22 s, $0.064 |
+| Claude Sonnet, first tasks | 31 s, $0.091 | 22 s, $0.066 |
+| Claude Haiku, new tasks | 21 s, $0.0047 | 20 s, $0.0039 |
+| Claude Haiku, first tasks | 25 s, $0.0051 | 18 s, $0.0038 |
+
+The ideas did not get better. How often the judge picked the idea from 1.1.0 over the one from 1.0.0:
+
+| Tasks | Which one would you pursue? | Which one is less likely heard before? | Which one is more likely to work? |
+|---|---|---|---|
+| 12 new tasks | 40% (33% to 49%) | 46% (40% to 53%) | 53% (43% to 63%) |
+| 16 first tasks | 48% (39% to 55%) | 58% (46% to 70%) | 46% (38% to 55%) |
+| Together | 44% (38% to 50%) | 52% (45% to 59%) | 50% (43% to 56%) |
+
+The new tasks came first, and 1.0.0 was ahead on the first question. We then ran the second set with new answers and decided beforehand to drop the new wording if 1.0.0 came out clearly ahead again. It did not, and the two models pointed in opposite directions in both rounds. A small loss on that question is still possible.
+
+Against the plain prompt on the new tasks, 7% of the ideas from 1.1.0 matched a plain answer (1.0.0: 10%, plain prompt: 40%).
+
+The answers and votes are in [results-1.1](results-1.1).
+
 ## What to keep in mind
 
 - All judging was done by Claude models, and two of the three tested models are Claude models as well. No human panel has rated the ideas. Models are known to be [poor judges of novelty](https://arxiv.org/abs/2606.12071), so the match count carries more weight than the votes.
@@ -73,6 +109,15 @@ python evals/bench.py collide --out evals/results-mine
 python evals/bench.py prefer  --out evals/results-mine
 python evals/bench.py report  --out evals/results-mine
 python evals/triggers.py --model claude:sonnet --out evals/results-mine
+```
+
+To compare a changed skill with an older version, put the old skill folder somewhere and add it as the version `prev`:
+
+```
+python evals/bench.py generate --model claude:haiku --arms prev skill --prev old/totheedge --tasks heldout_2 --out evals/results-mine
+python evals/bench.py gist   --tasks heldout_2 --out evals/results-mine
+python evals/bench.py prefer --against prev --tasks heldout_2 --out evals/results-mine
+python evals/bench.py report --tasks heldout_2 --out evals/results-mine
 ```
 
 For Mistral Vibe use `--model "vibe:<alias>"` with an alias from your `~/.vibe/config.toml`. The runs use your own login and quota. Our 576 answers cost about 11 US dollars at list price, before judging.

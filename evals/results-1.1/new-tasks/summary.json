@@ -1,0 +1,528 @@
+{
+ "tasks": 12,
+ "runs": {
+  "claude:haiku|plain": {
+   "runs": 36,
+   "loaded": 0,
+   "drawn": 0,
+   "median_seconds": 8.7,
+   "mean_cost_usd": 0.0019
+  },
+  "claude:haiku|prev": {
+   "runs": 36,
+   "loaded": 36,
+   "drawn": 31,
+   "median_seconds": 21.4,
+   "mean_cost_usd": 0.0047
+  },
+  "claude:haiku|skill": {
+   "runs": 36,
+   "loaded": 36,
+   "drawn": 35,
+   "median_seconds": 19.8,
+   "mean_cost_usd": 0.0039
+  },
+  "claude:sonnet|plain": {
+   "runs": 36,
+   "loaded": 0,
+   "drawn": 0,
+   "median_seconds": 9.5,
+   "mean_cost_usd": 0.0335
+  },
+  "claude:sonnet|prev": {
+   "runs": 36,
+   "loaded": 36,
+   "drawn": 36,
+   "median_seconds": 26.7,
+   "mean_cost_usd": 0.0823
+  },
+  "claude:sonnet|skill": {
+   "runs": 36,
+   "loaded": 36,
+   "drawn": 36,
+   "median_seconds": 22.3,
+   "mean_cost_usd": 0.0641
+  }
+ },
+ "collision": [
+  {
+   "judge": "claude:sonnet",
+   "pool": "plain",
+   "model": "all",
+   "arm": "plain",
+   "mean": 0.4027777777777778,
+   "low": 0.2222222222222222,
+   "high": 0.5833333333333334,
+   "n": 72
+  },
+  {
+   "judge": "claude:sonnet",
+   "pool": "plain",
+   "model": "all",
+   "arm": "prev",
+   "mean": 0.09722222222222222,
+   "low": 0.013888888888888888,
+   "high": 0.19444444444444445,
+   "n": 72
+  },
+  {
+   "judge": "claude:sonnet",
+   "pool": "plain",
+   "model": "all",
+   "arm": "skill",
+   "mean": 0.06944444444444445,
+   "low": 0.013888888888888888,
+   "high": 0.1388888888888889,
+   "n": 72
+  },
+  {
+   "judge": "claude:sonnet",
+   "pool": "plain",
+   "model": "claude:haiku",
+   "arm": "plain",
+   "mean": 0.3888888888888889,
+   "low": 0.2222222222222222,
+   "high": 0.5555555555555556,
+   "n": 36
+  },
+  {
+   "judge": "claude:sonnet",
+   "pool": "plain",
+   "model": "claude:haiku",
+   "arm": "prev",
+   "mean": 0.08333333333333333,
+   "low": 0.0,
+   "high": 0.2222222222222222,
+   "n": 36
+  },
+  {
+   "judge": "claude:sonnet",
+   "pool": "plain",
+   "model": "claude:haiku",
+   "arm": "skill",
+   "mean": 0.08333333333333333,
+   "low": 0.0,
+   "high": 0.16666666666666666,
+   "n": 36
+  },
+  {
+   "judge": "claude:sonnet",
+   "pool": "plain",
+   "model": "claude:sonnet",
+   "arm": "plain",
+   "mean": 0.4166666666666667,
+   "low": 0.19444444444444445,
+   "high": 0.6388888888888888,
+   "n": 36
+  },
+  {
+   "judge": "claude:sonnet",
+   "pool": "plain",
+   "model": "claude:sonnet",
+   "arm": "prev",
+   "mean": 0.1111111111111111,
+   "low": 0.0,
+   "high": 0.25,
+   "n": 36
+  },
+  {
+   "judge": "claude:sonnet",
+   "pool": "plain",
+   "model": "claude:sonnet",
+   "arm": "skill",
+   "mean": 0.05555555555555555,
+   "low": 0.0,
+   "high": 0.1388888888888889,
+   "n": 36
+  },
+  {
+   "judge": "claude:sonnet",
+   "pool": "own",
+   "model": "all",
+   "arm": "plain",
+   "mean": 0.4027777777777778,
+   "low": 0.2222222222222222,
+   "high": 0.5833333333333334,
+   "n": 72
+  },
+  {
+   "judge": "claude:sonnet",
+   "pool": "own",
+   "model": "all",
+   "arm": "prev",
+   "mean": 0.18055555555555555,
+   "low": 0.05555555555555555,
+   "high": 0.3333333333333333,
+   "n": 72
+  },
+  {
+   "judge": "claude:sonnet",
+   "pool": "own",
+   "model": "all",
+   "arm": "skill",
+   "mean": 0.06944444444444445,
+   "low": 0.0,
+   "high": 0.1527777777777778,
+   "n": 72
+  },
+  {
+   "judge": "claude:sonnet",
+   "pool": "own",
+   "model": "claude:haiku",
+   "arm": "plain",
+   "mean": 0.3888888888888889,
+   "low": 0.2222222222222222,
+   "high": 0.5555555555555556,
+   "n": 36
+  },
+  {
+   "judge": "claude:sonnet",
+   "pool": "own",
+   "model": "claude:haiku",
+   "arm": "prev",
+   "mean": 0.2222222222222222,
+   "low": 0.05555555555555555,
+   "high": 0.4166666666666667,
+   "n": 36
+  },
+  {
+   "judge": "claude:sonnet",
+   "pool": "own",
+   "model": "claude:haiku",
+   "arm": "skill",
+   "mean": 0.08333333333333333,
+   "low": 0.0,
+   "high": 0.19444444444444445,
+   "n": 36
+  },
+  {
+   "judge": "claude:sonnet",
+   "pool": "own",
+   "model": "claude:sonnet",
+   "arm": "plain",
+   "mean": 0.4166666666666667,
+   "low": 0.19444444444444445,
+   "high": 0.6388888888888888,
+   "n": 36
+  },
+  {
+   "judge": "claude:sonnet",
+   "pool": "own",
+   "model": "claude:sonnet",
+   "arm": "prev",
+   "mean": 0.1388888888888889,
+   "low": 0.0,
+   "high": 0.2777777777777778,
+   "n": 36
+  },
+  {
+   "judge": "claude:sonnet",
+   "pool": "own",
+   "model": "claude:sonnet",
+   "arm": "skill",
+   "mean": 0.05555555555555555,
+   "low": 0.0,
+   "high": 0.1388888888888889,
+   "n": 36
+  }
+ ],
+ "preference": [
+  {
+   "judge": "claude:sonnet",
+   "model": "all",
+   "arm": "prev",
+   "rival": "plain",
+   "question": "pursue",
+   "mean": 0.5833333333333334,
+   "low": 0.4444444444444444,
+   "high": 0.7222222222222222,
+   "n": 144
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "all",
+   "arm": "prev",
+   "rival": "plain",
+   "question": "surprising",
+   "mean": 0.8541666666666666,
+   "low": 0.7916666666666666,
+   "high": 0.9097222222222222,
+   "n": 144
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "all",
+   "arm": "prev",
+   "rival": "plain",
+   "question": "works",
+   "mean": 0.3472222222222222,
+   "low": 0.22916666666666666,
+   "high": 0.4722222222222222,
+   "n": 144
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "all",
+   "arm": "skill",
+   "rival": "plain",
+   "question": "pursue",
+   "mean": 0.5416666666666666,
+   "low": 0.4166666666666667,
+   "high": 0.6527777777777778,
+   "n": 144
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "all",
+   "arm": "skill",
+   "rival": "plain",
+   "question": "surprising",
+   "mean": 0.8472222222222222,
+   "low": 0.7777777777777778,
+   "high": 0.9097222222222222,
+   "n": 144
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "all",
+   "arm": "skill",
+   "rival": "plain",
+   "question": "works",
+   "mean": 0.3680555555555556,
+   "low": 0.25,
+   "high": 0.4791666666666667,
+   "n": 144
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "all",
+   "arm": "skill",
+   "rival": "prev",
+   "question": "pursue",
+   "mean": 0.4027777777777778,
+   "low": 0.3263888888888889,
+   "high": 0.4930555555555556,
+   "n": 144
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "all",
+   "arm": "skill",
+   "rival": "prev",
+   "question": "surprising",
+   "mean": 0.4583333333333333,
+   "low": 0.3958333333333333,
+   "high": 0.5277777777777778,
+   "n": 144
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "all",
+   "arm": "skill",
+   "rival": "prev",
+   "question": "works",
+   "mean": 0.5277777777777778,
+   "low": 0.4305555555555556,
+   "high": 0.6319444444444444,
+   "n": 144
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "claude:haiku",
+   "arm": "prev",
+   "rival": "plain",
+   "question": "pursue",
+   "mean": 0.5833333333333334,
+   "low": 0.4583333333333333,
+   "high": 0.7222222222222222,
+   "n": 72
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "claude:haiku",
+   "arm": "prev",
+   "rival": "plain",
+   "question": "surprising",
+   "mean": 0.8611111111111112,
+   "low": 0.7777777777777778,
+   "high": 0.9305555555555556,
+   "n": 72
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "claude:haiku",
+   "arm": "prev",
+   "rival": "plain",
+   "question": "works",
+   "mean": 0.3611111111111111,
+   "low": 0.25,
+   "high": 0.4722222222222222,
+   "n": 72
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "claude:haiku",
+   "arm": "skill",
+   "rival": "plain",
+   "question": "pursue",
+   "mean": 0.5833333333333334,
+   "low": 0.3888888888888889,
+   "high": 0.7638888888888888,
+   "n": 72
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "claude:haiku",
+   "arm": "skill",
+   "rival": "plain",
+   "question": "surprising",
+   "mean": 0.7777777777777778,
+   "low": 0.6805555555555556,
+   "high": 0.875,
+   "n": 72
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "claude:haiku",
+   "arm": "skill",
+   "rival": "plain",
+   "question": "works",
+   "mean": 0.4583333333333333,
+   "low": 0.3194444444444444,
+   "high": 0.6111111111111112,
+   "n": 72
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "claude:haiku",
+   "arm": "skill",
+   "rival": "prev",
+   "question": "pursue",
+   "mean": 0.4583333333333333,
+   "low": 0.375,
+   "high": 0.5416666666666666,
+   "n": 72
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "claude:haiku",
+   "arm": "skill",
+   "rival": "prev",
+   "question": "surprising",
+   "mean": 0.4305555555555556,
+   "low": 0.3194444444444444,
+   "high": 0.5555555555555556,
+   "n": 72
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "claude:haiku",
+   "arm": "skill",
+   "rival": "prev",
+   "question": "works",
+   "mean": 0.5555555555555556,
+   "low": 0.4166666666666667,
+   "high": 0.6944444444444444,
+   "n": 72
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "claude:sonnet",
+   "arm": "prev",
+   "rival": "plain",
+   "question": "pursue",
+   "mean": 0.5833333333333334,
+   "low": 0.4166666666666667,
+   "high": 0.75,
+   "n": 72
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "claude:sonnet",
+   "arm": "prev",
+   "rival": "plain",
+   "question": "surprising",
+   "mean": 0.8472222222222222,
+   "low": 0.75,
+   "high": 0.9444444444444444,
+   "n": 72
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "claude:sonnet",
+   "arm": "prev",
+   "rival": "plain",
+   "question": "works",
+   "mean": 0.3333333333333333,
+   "low": 0.18055555555555555,
+   "high": 0.5,
+   "n": 72
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "claude:sonnet",
+   "arm": "skill",
+   "rival": "plain",
+   "question": "pursue",
+   "mean": 0.5,
+   "low": 0.3472222222222222,
+   "high": 0.6527777777777778,
+   "n": 72
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "claude:sonnet",
+   "arm": "skill",
+   "rival": "plain",
+   "question": "surprising",
+   "mean": 0.9166666666666666,
+   "low": 0.8472222222222222,
+   "high": 0.9722222222222222,
+   "n": 72
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "claude:sonnet",
+   "arm": "skill",
+   "rival": "plain",
+   "question": "works",
+   "mean": 0.2777777777777778,
+   "low": 0.1527777777777778,
+   "high": 0.4166666666666667,
+   "n": 72
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "claude:sonnet",
+   "arm": "skill",
+   "rival": "prev",
+   "question": "pursue",
+   "mean": 0.3472222222222222,
+   "low": 0.2222222222222222,
+   "high": 0.5,
+   "n": 72
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "claude:sonnet",
+   "arm": "skill",
+   "rival": "prev",
+   "question": "surprising",
+   "mean": 0.4861111111111111,
+   "low": 0.4027777777777778,
+   "high": 0.5694444444444444,
+   "n": 72
+  },
+  {
+   "judge": "claude:sonnet",
+   "model": "claude:sonnet",
+   "arm": "skill",
+   "rival": "prev",
+   "question": "works",
+   "mean": 0.5,
+   "low": 0.375,
+   "high": 0.6388888888888888,
+   "n": 72
+  }
+ ]
+}

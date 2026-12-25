@@ -13,6 +13,11 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 
+# The skill has to read its own files and start its draw script. Nothing else is allowed.
+ALLOWED = ",".join(["Skill", "Read", "Glob"] + [f"{shell}({start}:*)" for shell in ("Bash", "PowerShell")
+                                                for start in ("python3", "python", "py", "cd")])
+
+
 def run_job(job) -> dict:
     with tempfile.TemporaryDirectory(prefix="tte-", ignore_cleanup_errors=True) as tmp:
         work = Path(tmp) / "work"
@@ -20,7 +25,8 @@ def run_job(job) -> dict:
         command = [
             shutil.which("claude") or "claude", "-p", "--model", job.model, "--setting-sources", "",
             "--strict-mcp-config", "--no-session-persistence", "--output-format", "stream-json", "--verbose",
-            "--permission-mode", "bypassPermissions", "--disallowedTools", "WebSearch,WebFetch,Agent,Write,Edit",
+            "--permission-mode", "default", "--allowedTools", ALLOWED,
+            "--disallowedTools", "WebSearch,WebFetch,Agent,Write,Edit",
         ]
         if job.system_prompt:
             command += ["--system-prompt", job.system_prompt, "--tools", ""]

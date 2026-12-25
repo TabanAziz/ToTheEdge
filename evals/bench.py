@@ -28,7 +28,7 @@ from vibe_runner import Job
 HERE = Path(__file__).resolve().parent
 SKILL = HERE.parent / "skills" / "totheedge"
 TASKS = json.loads((HERE / "tasks.json").read_text(encoding="utf-8"))
-ARMS = ("plain", "vs", "nodraw", "skill")
+ARMS = ("plain", "vs", "nodraw", "prev", "skill")
 
 # Verbalized Sampling, tail variant (arXiv 2510.01171), reduced to one final answer.
 VS = ("\n\nBefore you answer, generate five possible responses, each with a numeric probability. Sample them at "
@@ -65,6 +65,7 @@ def without_draw(folder: Path) -> Path:
     shutil.rmtree(target / "scripts")
     shutil.rmtree(target / "data")
     text = (target / "SKILL.md").read_text(encoding="utf-8")
+    text = re.sub(r"^allowed-tools: .*\n", "", text, flags=re.M)
     start, end = text.index("## 3. Draw"), text.index("## 5. Choose")
     text = text[:start] + ("## 3. Write twelve candidates\n\nOne or two sentences each, all outside the closed "
                            "families. Next to each candidate write your estimate of the chance that another "
@@ -85,9 +86,11 @@ def without_draw(folder: Path) -> Path:
 def generate(args):
     with tempfile.TemporaryDirectory() as tmp:
         ablated = without_draw(Path(tmp))
-        skills = {"plain": [], "vs": [], "nodraw": [ablated], "skill": [SKILL]}
+        skills = {"plain": [], "vs": [], "nodraw": [ablated], "skill": [SKILL], "prev": [args.prev]}
+        if "prev" in args.arms and not args.prev:
+            raise SystemExit("the arm prev needs --prev with the folder of an earlier version of the skill")
         jobs = []
-        for task, prompt in TASKS["heldout"].items():
+        for task, prompt in TASKS[args.tasks].items():
             for arm in args.arms:
                 for rep in range(args.reps):
                     text = prompt + (VS if arm == "vs" else "") + TASKS["suffix"]
@@ -134,7 +137,7 @@ def collide(args):
             others = [o for o in pools[(record["task"], "plain" if pool == "plain" else record["arm"])] if o != key]
             random.Random(key).shuffle(others)
             listing = "\n\n".join(f"{n}. {gists[other]['text']}" for n, other in enumerate(others, 1))
-            prompt = (f"Request: {TASKS['heldout'][record['task']]}\n\nThe idea:\n{record['text']}\n\n"
+            prompt = (f"Request: {TASKS[args.tasks][record['task']]}\n\nThe idea:\n{record['text']}\n\n"
                       f"Other ideas:\n{listing}")
             jobs.append(Job(f"{args.judge}|{pool}|{key}", prompt, args.judge, system_prompt=COLLIDE_SYSTEM,
                             meta={"idea": key, "judge": args.judge, "pool": pool, "others": others}))
@@ -151,21 +154,21 @@ PREFER_SYSTEM = ("You advise the person who made the request below. You get two 
 
 
 def prefer(args):
-    """Blind pairs of skill against each other arm, same model, task and rep, in both orders."""
+    """Blind pairs of one arm against others, same model, task and rep, in both orders."""
     gists = load(args.out / "gists.jsonl")
     jobs = []
     for key, record in gists.items():
-        if record["arm"] != "skill":
+        if record["arm"] != args.arm:
             continue
         for arm in args.against:
             rival = gists.get(f"{record['source']}|{record['task']}|{arm}|{record['rep']}")
             if not rival:
                 continue
-            for first in ("skill", arm):
-                a, b = (record, rival) if first == "skill" else (rival, record)
-                prompt = f"Request: {TASKS['heldout'][record['task']]}\n\nA:\n{a['text']}\n\nB:\n{b['text']}"
+            for first in (args.arm, arm):
+                a, b = (record, rival) if first == args.arm else (rival, record)
+                prompt = f"Request: {TASKS[args.tasks][record['task']]}\n\nA:\n{a['text']}\n\nB:\n{b['text']}"
                 jobs.append(Job(f"{args.judge}|{key}|{arm}|{first}", prompt, args.judge, system_prompt=PREFER_SYSTEM,
-                                meta={"judge": args.judge, "rival": arm, "first": first, "source": record["source"],
+                                meta={"judge": args.judge, "arm": args.arm, "rival": arm, "first": first, "source": record["source"],
                                       "task": record["task"], "rep": record["rep"]}))
     run(jobs, args.out / "prefer.jsonl", args)
 
@@ -233,23 +236,24 @@ def report(args):
                                         "low": low, "high": high, "n": n})
             print(f"| {judge} | {source} | {arm} | {mean:.0%} | {low:.0%} to {high:.0%} | {n} |")
 
-    print("\n| Judge | Model | Skill against | Question | Skill wins | 95% interval | n |\n|---|---|---|---|---|---|---|")
+    print("\n| Judge | Model | Arm | Against | Question | Wins | 95% interval | n |\n|---|---|---|---|---|---|---|---|")
     wins = defaultdict(lambda: defaultdict(list))
     for record in load(args.out / "prefer.jsonl").values():
         verdict = parse(record["text"])
         if verdict is None:
             continue
-        skill = "A" if record["first"] == "skill" else "B"
+        arm = record.get("arm", "skill")
+        letter = "A" if record["first"] == arm else "B"
         for question in ("pursue", "works", "surprising"):
             if verdict.get(question) in ("A", "B"):
                 for name in (record["source"], "all"):
-                    wins[(record["judge"], name, record["rival"], question)][record["task"]].append(
-                        1 if verdict[question] == skill else 0)
-    for (judge, source, rival, question), groups in sorted(wins.items()):
+                    wins[(record["judge"], name, arm, record["rival"], question)][record["task"]].append(
+                        1 if verdict[question] == letter else 0)
+    for (judge, source, arm, rival, question), groups in sorted(wins.items()):
         mean, low, high, n = interval(groups)
-        result["preference"].append({"judge": judge, "model": source, "rival": rival, "question": question,
+        result["preference"].append({"judge": judge, "model": source, "arm": arm, "rival": rival, "question": question,
                                      "mean": mean, "low": low, "high": high, "n": n})
-        print(f"| {judge} | {source} | {rival} | {question} | {mean:.0%} | {low:.0%} to {high:.0%} | {n} |")
+        print(f"| {judge} | {source} | {arm} | {rival} | {question} | {mean:.0%} | {low:.0%} to {high:.0%} | {n} |")
     (args.out / "summary.json").write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
@@ -258,8 +262,11 @@ def main():
     parser.add_argument("step", choices=["generate", "gist", "collide", "prefer", "report"])
     parser.add_argument("--model", default="claude:haiku", help="claude:<alias> or vibe:<alias>")
     parser.add_argument("--judge", default="claude:sonnet")
-    parser.add_argument("--arms", nargs="+", default=list(ARMS), choices=ARMS)
+    parser.add_argument("--arms", nargs="+", default=[a for a in ARMS if a != "prev"], choices=ARMS)
     parser.add_argument("--against", nargs="+", default=["plain", "vs", "nodraw"])
+    parser.add_argument("--arm", default="skill", choices=ARMS, help="arm that prefer compares with --against")
+    parser.add_argument("--tasks", default="heldout", help="task set in tasks.json")
+    parser.add_argument("--prev", type=Path, help="folder of an earlier version of the skill, for the arm prev")
     parser.add_argument("--reps", type=int, default=3)
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--vibe-config", default=str(Path.home() / ".vibe" / "config.toml"))

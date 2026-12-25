@@ -17,5 +17,19 @@
     "picture_book": "I'm an illustrator and want to make a picture book for children aged four to six. I need a story idea that does not feel like every other picture book.",
     "street_food": "I'm opening a street food stall with one main dish. Give me a concept nobody else at the market has.",
     "podcast": "Two friends want to start a podcast with no budget. We need a format that is genuinely new, not two people chatting."
+  },
+  "heldout_2": {
+    "bookshop_window": "I run a small bookshop and want a window display for January that makes people stop walking. Budget 80 euros. Please nothing they have seen in other shops.",
+    "family_board_game": "I want to design a board game for families with kids from age 8. Give me a concept that feels genuinely new.",
+    "acoustic_song": "We are an acoustic duo, guitar and cello. Give me a concept for one song that people will remember after hearing it once.",
+    "logistics_startup": "I worked in logistics for five years and can code. Give me a startup idea in that field that is really innovative, not another tracking dashboard.",
+    "escape_room": "I'm opening an escape room with one room of 25 square metres. I need a theme and core idea players have never had before.",
+    "browser_extension": "Give me an idea for a browser extension I can build in a month. Something special that people would tell their friends about.",
+    "sommerfest_de": "Ich organisiere das Sommerfest für 60 Kollegen, 1.500 Euro, draußen auf dem Firmenparkplatz. Ich will eine Idee, von der alle noch lange reden, nicht das Übliche.",
+    "restaurant_dessert": "I'm a pastry chef in a small restaurant. Give me a new signature dessert, something guests can't get anywhere else.",
+    "platformer_hero": "I need a main character for a 2D platformer that I'll model and animate myself. It should be truly original, with a movement ability nobody has used.",
+    "museum_exhibit": "Our small-town museum has 2,000 euros for one new exhibit about everyday life here. I want something visitors do not expect in a museum.",
+    "projektwoche_de": "Ich leite in der Projektwoche eine Gruppe von 15 Schülern, 9. Klasse, fünf Vormittage. Gib mir eine Projektidee, die wirklich besonders ist.",
+    "video_series": "I'm a carpenter and want to start a video series on YouTube. Give me a format that stands out from all the other workshop channels."
   }
 }

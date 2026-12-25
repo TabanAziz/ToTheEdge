@@ -87,7 +87,7 @@ The steps come from published work on mode collapse and idea generation, among i
 
 ## Does it work?
 
-We gave 16 creative tasks to Claude Sonnet, Claude Haiku and DeepSeek, with the skill, without it and in two comparison versions. That makes 576 answers. A judge model compared the ideas without knowing where they came from.
+We gave 16 creative tasks to Claude Sonnet, Claude Haiku and DeepSeek, with version 1.0.0 of the skill, without it and in two comparison versions. That makes 576 answers. A judge model compared the ideas without knowing where they came from.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/collision-dark.svg">
@@ -97,9 +97,10 @@ We gave 16 creative tasks to Claude Sonnet, Claude Haiku and DeepSeek, with the 
 - With the skill, 4% of the ideas matched a plain answer. Without it, 20% did.
 - In 80% of the comparisons with a plain answer, the judge found the skill's idea less likely to have been heard before.
 - Bolder ideas are harder to pull off: the judge rated them more likely to work in 41% of the comparisons.
+- On twelve new tasks with version 1.1.0 and the two Claude models, 7% of the ideas matched a plain answer. Without the skill, 40% did.
 - The skill loaded in all 60 creative requests and in none of the 58 others, such as code, facts or translations.
 
-[Full results and method](evals/README.md)
+[Full results and method](evals/README.md) · [What changed in each version](CHANGELOG.md)
 
 ## Contributing
 
