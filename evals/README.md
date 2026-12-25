@@ -91,6 +91,8 @@ The new tasks came first, and 1.0.0 was ahead on the first question. We then ran
 
 Against the plain prompt on the new tasks, 7% of the ideas from 1.1.0 matched a plain answer (1.0.0: 10%, plain prompt: 40%).
 
+Version 1.1.1 removes a permission line that stopped the skill from loading in Claude Code's default mode, and adds simple commands for the case that the script is refused. The benchmark allowed all skills from the start and did not show the problem. We did not repeat the comparison of ideas for it.
+
 The answers and votes are in [results-1.1](results-1.1).
 
 ## What to keep in mind

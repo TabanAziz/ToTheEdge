@@ -2,7 +2,6 @@
 name: totheedge
 description: Use before answering any request for an idea, concept, name, story, song, game, design, 3D asset, product, business, campaign or event, even when one short answer in chat is enough. Applies most of all when it should be special, original, unusual, unexpected or innovative, when the user wants to be surprised, or complains that suggestions are generic, boring, seen before or typical AI. Also use for open requests such as "give me a business idea" or "come up with a game concept", in any language. Do not use for writing or fixing code, facts, summaries, translations, standard documents, or when the user wants the proven or conventional option.
 license: MIT
-allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/draw.py" *) Bash(python "${CLAUDE_SKILL_DIR}/scripts/draw.py" *) Bash(py "${CLAUDE_SKILL_DIR}/scripts/draw.py" *) PowerShell(python3 "${CLAUDE_SKILL_DIR}/scripts/draw.py" *) PowerShell(python "${CLAUDE_SKILL_DIR}/scripts/draw.py" *) PowerShell(py "${CLAUDE_SKILL_DIR}/scripts/draw.py" *)
 ---
 
 # ToTheEdge
@@ -43,7 +42,7 @@ python3 "/full/path/to/totheedge/scripts/draw.py" --plain "family" "family" "fam
 
 On Windows start with `py` in place of `python3`, because `python3` and `python` are often empty placeholders there. Send it as this one command, without `cd` in front and without a chain of alternatives behind it, since many agents stop such commands to ask for permission.
 
-It prints six directions, each with a mechanism, a person, a texture and a twist. If it does not start, try `python`. With no Python at all, let the shell choose random line numbers and read those lines from the files in `data/`. A person is one role plus one situation, a texture is one surface plus one condition.
+It prints six directions, each with a mechanism, a person, a texture and a twist. If it does not start, try `python`. With no Python, or if the command is refused, pick random lines from each file in `data/` yourself: `shuf -n 6 "/full/path/file.txt"`, or in PowerShell `Get-Content "/full/path/file.txt" | Get-Random -Count 6`. Use one plain command per file, without loops or variables. A person is one role plus one situation, a texture is one surface plus one condition.
 
 ## 4. Write twelve candidates
 

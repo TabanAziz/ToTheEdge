@@ -65,7 +65,6 @@ def without_draw(folder: Path) -> Path:
     shutil.rmtree(target / "scripts")
     shutil.rmtree(target / "data")
     text = (target / "SKILL.md").read_text(encoding="utf-8")
-    text = re.sub(r"^allowed-tools: .*\n", "", text, flags=re.M)
     start, end = text.index("## 3. Draw"), text.index("## 5. Choose")
     text = text[:start] + ("## 3. Write twelve candidates\n\nOne or two sentences each, all outside the closed "
                            "families. Next to each candidate write your estimate of the chance that another "
